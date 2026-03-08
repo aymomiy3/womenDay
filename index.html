@@ -1,0 +1,834 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Women's Day 💚</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,600&family=Quicksand:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --matcha: #6a8f5a;
+    --matcha-light: #8fb87a;
+    --matcha-pale: #c8ddb8;
+    --cream: #f5f0e8;
+    --cream-dark: #ede3d0;
+    --latte: #d4b896;
+    --foam: #faf6ef;
+    --sage: #9ab58a;
+    --deep-green: #3d5c35;
+    --text-dark: #3a3228;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Quicksand', sans-serif;
+    background: var(--cream);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ─── QUESTION SCREEN ─── */
+  #questionScreen {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(160deg, var(--foam) 0%, var(--cream) 40%, var(--cream-dark) 100%);
+    padding: 40px 20px;
+    position: relative;
+    overflow: hidden;
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+
+  #questionScreen.fade-out {
+    opacity: 0;
+    transform: scale(1.04);
+    pointer-events: none;
+  }
+
+  /* Decorative bg circles */
+  #questionScreen::before {
+    content: '';
+    position: absolute;
+    width: 500px; height: 500px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(106,143,90,0.12) 0%, transparent 70%);
+    top: -150px; left: -150px;
+  }
+  #questionScreen::after {
+    content: '';
+    position: absolute;
+    width: 400px; height: 400px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(212,184,150,0.18) 0%, transparent 70%);
+    bottom: -100px; right: -100px;
+  }
+
+  .q-tag {
+    font-family: 'Quicksand', sans-serif;
+    font-weight: 600;
+    font-size: 0.78rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--matcha);
+    background: rgba(106,143,90,0.12);
+    padding: 6px 18px;
+    border-radius: 20px;
+    margin-bottom: 28px;
+  }
+
+  .q-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 5vw, 3.4rem);
+    color: var(--deep-green);
+    text-align: center;
+    line-height: 1.25;
+    margin-bottom: 12px;
+    max-width: 620px;
+  }
+
+  .q-title em {
+    font-style: italic;
+    color: var(--matcha);
+  }
+
+  .q-subtitle {
+    font-size: 1rem;
+    color: var(--latte);
+    margin-bottom: 44px;
+    text-align: center;
+  }
+
+  .card {
+    background: rgba(255,255,255,0.72);
+    backdrop-filter: blur(12px);
+    border: 1.5px solid rgba(255,255,255,0.85);
+    border-radius: 28px;
+    padding: 42px 48px;
+    max-width: 480px;
+    width: 100%;
+    box-shadow: 0 8px 40px rgba(106,143,90,0.12), 0 2px 8px rgba(0,0,0,0.04);
+    position: relative;
+    z-index: 1;
+  }
+
+  .card-label {
+    font-size: 0.8rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--sage);
+    font-weight: 600;
+    margin-bottom: 22px;
+  }
+
+  .radio-group { display: flex; flex-direction: column; gap: 14px; }
+
+  .radio-item {
+    position: relative;
+    cursor: pointer;
+  }
+
+  .radio-item input[type="radio"] {
+    position: absolute;
+    opacity: 0;
+    width: 0; height: 0;
+  }
+
+  .radio-label {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 16px 20px;
+    border-radius: 16px;
+    border: 2px solid var(--cream-dark);
+    background: var(--foam);
+    transition: all 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+    cursor: pointer;
+    font-size: 1rem;
+    color: var(--text-dark);
+    font-weight: 500;
+  }
+
+  .radio-dot {
+    width: 22px; height: 22px;
+    border-radius: 50%;
+    border: 2.5px solid var(--matcha-pale);
+    flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    transition: all 0.28s ease;
+  }
+
+  .radio-dot::after {
+    content: '';
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    background: var(--matcha);
+    transform: scale(0);
+    transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  .radio-item input:checked + .radio-label {
+    border-color: var(--matcha);
+    background: linear-gradient(135deg, rgba(106,143,90,0.09), rgba(200,221,184,0.2));
+    transform: translateX(4px);
+    box-shadow: 0 4px 18px rgba(106,143,90,0.18);
+  }
+
+  .radio-item input:checked + .radio-label .radio-dot {
+    border-color: var(--matcha);
+    background: var(--matcha-pale);
+  }
+
+  .radio-item input:checked + .radio-label .radio-dot::after {
+    transform: scale(1);
+  }
+
+  .radio-label:hover {
+    border-color: var(--matcha-light);
+    transform: translateX(2px);
+  }
+
+  .btn-celebrate {
+    margin-top: 30px;
+    width: 100%;
+    padding: 17px;
+    border-radius: 50px;
+    border: none;
+    background: linear-gradient(135deg, var(--matcha) 0%, var(--deep-green) 100%);
+    color: white;
+    font-family: 'Quicksand', sans-serif;
+    font-size: 1.05rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    box-shadow: 0 6px 24px rgba(61,92,53,0.3);
+    opacity: 0.4;
+    pointer-events: none;
+  }
+
+  .btn-celebrate.active {
+    opacity: 1;
+    pointer-events: all;
+  }
+
+  .btn-celebrate.active:hover {
+    transform: translateY(-3px) scale(1.02);
+    box-shadow: 0 12px 32px rgba(61,92,53,0.4);
+  }
+
+  .btn-celebrate.active:active {
+    transform: scale(0.97);
+  }
+
+  /* floating small flowers in bg */
+  .bg-petal {
+    position: absolute;
+    border-radius: 50% 0 50% 0;
+    opacity: 0.18;
+    animation: floatPetal linear infinite;
+  }
+
+  @keyframes floatPetal {
+    0% { transform: translateY(110vh) rotate(0deg); opacity: 0; }
+    10% { opacity: 0.18; }
+    90% { opacity: 0.18; }
+    100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+  }
+
+  /* ─── CELEBRATION SCREEN ─── */
+  #celebrationScreen {
+    position: fixed;
+    inset: 0;
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background: linear-gradient(180deg, #d4f0c0 0%, var(--cream) 50%, #faf6ef 100%);
+  }
+
+  #celebrationScreen.show {
+    display: flex;
+  }
+
+  /* Sky */
+  .sky {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, #c8eaac 0%, #ddf0c8 30%, #f0f7e8 60%, var(--cream) 100%);
+  }
+
+  /* Sun */
+  .sun {
+    position: absolute;
+    top: 40px; right: 80px;
+    width: 80px; height: 80px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #fffbe6, #f5d76e);
+    box-shadow: 0 0 40px 20px rgba(245,215,110,0.35);
+    animation: sunPulse 4s ease-in-out infinite;
+  }
+
+  @keyframes sunPulse {
+    0%,100% { box-shadow: 0 0 40px 20px rgba(245,215,110,0.35); }
+    50% { box-shadow: 0 0 60px 30px rgba(245,215,110,0.5); }
+  }
+
+  /* Clouds */
+  .cloud {
+    position: absolute;
+    background: white;
+    border-radius: 50px;
+    opacity: 0.92;
+    animation: cloudDrift linear infinite;
+  }
+
+  .cloud::before, .cloud::after {
+    content: '';
+    position: absolute;
+    background: white;
+    border-radius: 50%;
+  }
+
+  .cloud-1 { width: 160px; height: 50px; top: 80px; left: -180px; animation-duration: 22s; animation-delay: 0s; }
+  .cloud-1::before { width: 80px; height: 70px; top: -35px; left: 20px; }
+  .cloud-1::after { width: 60px; height: 55px; top: -28px; left: 70px; }
+
+  .cloud-2 { width: 120px; height: 38px; top: 140px; left: -140px; animation-duration: 30s; animation-delay: -8s; opacity: 0.75; }
+  .cloud-2::before { width: 65px; height: 56px; top: -28px; left: 15px; }
+  .cloud-2::after { width: 50px; height: 44px; top: -22px; left: 55px; }
+
+  .cloud-3 { width: 200px; height: 60px; top: 40px; left: -230px; animation-duration: 38s; animation-delay: -15s; opacity: 0.85; }
+  .cloud-3::before { width: 95px; height: 80px; top: -40px; left: 25px; }
+  .cloud-3::after { width: 75px; height: 65px; top: -32px; left: 90px; }
+
+  .cloud-4 { width: 100px; height: 32px; top: 200px; left: -120px; animation-duration: 26s; animation-delay: -4s; opacity: 0.65; }
+  .cloud-4::before { width: 55px; height: 48px; top: -24px; left: 12px; }
+  .cloud-4::after { width: 42px; height: 36px; top: -18px; left: 46px; }
+
+  @keyframes cloudDrift {
+    from { left: -250px; }
+    to { left: 110vw; }
+  }
+
+  /* Ground */
+  .ground {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 160px;
+    background: linear-gradient(180deg, #7dc85a 0%, #5a9940 60%, #3d7a28 100%);
+    border-radius: 60% 60% 0 0 / 30px 30px 0 0;
+  }
+
+  .ground::before {
+    content: '';
+    position: absolute;
+    top: -20px; left: 0; right: 0;
+    height: 40px;
+    background: linear-gradient(180deg, transparent, rgba(90,153,64,0.6));
+    border-radius: 50%;
+  }
+
+  /* Flowers */
+  .flower {
+    position: absolute;
+    bottom: 90px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    animation: flowerGrow 1s cubic-bezier(0.34, 1.56, 0.64, 1) forwards, flowerSway ease-in-out infinite;
+    transform-origin: bottom center;
+    transform: scaleY(0);
+  }
+
+  @keyframes flowerGrow {
+    0% { transform: scaleY(0); }
+    100% { transform: scaleY(1); }
+  }
+
+  @keyframes flowerSway {
+    0%,100% { rotate: -3deg; }
+    50% { rotate: 3deg; }
+  }
+
+  .flower-stem {
+    width: 6px;
+    border-radius: 3px;
+    background: linear-gradient(180deg, #5a9940, #3d7a28);
+    position: relative;
+  }
+
+  .flower-stem::after {
+    content: '';
+    position: absolute;
+    width: 22px; height: 14px;
+    background: #6ab04a;
+    border-radius: 50% 50% 50% 0;
+    top: 30%;
+    right: 5px;
+    transform: rotate(-30deg);
+  }
+
+  .flower-head {
+    position: relative;
+    margin-bottom: -4px;
+  }
+
+  .petal {
+    position: absolute;
+    border-radius: 50%;
+    transform-origin: bottom center;
+  }
+
+  .flower-center {
+    width: 20px; height: 20px;
+    border-radius: 50%;
+    position: relative;
+    z-index: 2;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+  }
+
+  /* Butterflies */
+  .butterfly {
+    position: absolute;
+    animation: butterflyFly linear infinite;
+  }
+
+  .butterfly-wing {
+    width: 28px; height: 18px;
+    border-radius: 50% 50% 0 0;
+    animation: wingFlap 0.35s ease-in-out infinite alternate;
+    transform-origin: right center;
+    display: inline-block;
+  }
+
+  .butterfly-wing.right {
+    animation: wingFlapR 0.35s ease-in-out infinite alternate;
+    transform-origin: left center;
+  }
+
+  @keyframes wingFlap {
+    from { transform: rotateY(0deg); }
+    to { transform: rotateY(60deg); }
+  }
+
+  @keyframes wingFlapR {
+    from { transform: rotateY(0deg); }
+    to { transform: rotateY(-60deg); }
+  }
+
+  @keyframes butterflyFly {
+    0% { transform: translate(-20px, 0px); }
+    25% { transform: translate(25vw, -60px); }
+    50% { transform: translate(50vw, 20px); }
+    75% { transform: translate(75vw, -40px); }
+    100% { transform: translate(100vw, 10px); }
+  }
+
+  /* Main celebration text */
+  .celebrate-content {
+    position: relative;
+    z-index: 10;
+    text-align: center;
+    padding: 0 20px;
+    animation: contentReveal 1.2s cubic-bezier(0.34, 1.4, 0.64, 1) 0.4s both;
+  }
+
+  @keyframes contentReveal {
+    from { opacity: 0; transform: translateY(40px) scale(0.9); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  .celebrate-tag {
+    display: inline-block;
+    font-size: 0.75rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--deep-green);
+    background: rgba(255,255,255,0.7);
+    padding: 6px 20px;
+    border-radius: 20px;
+    margin-bottom: 20px;
+    font-weight: 600;
+    backdrop-filter: blur(8px);
+  }
+
+  .celebrate-main {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.8rem, 8vw, 6rem);
+    font-weight: 700;
+    color: var(--deep-green);
+    line-height: 1.1;
+    text-shadow: 2px 4px 20px rgba(255,255,255,0.8);
+    margin-bottom: 8px;
+  }
+
+  .celebrate-main span {
+    color: var(--matcha);
+    display: block;
+    font-style: italic;
+  }
+
+  .celebrate-sub {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.1rem, 3vw, 1.7rem);
+    color: var(--text-dark);
+    font-style: italic;
+    margin-bottom: 16px;
+    opacity: 0.85;
+  }
+
+  .celebrate-name {
+    font-size: clamp(1rem, 2.5vw, 1.25rem);
+    color: var(--deep-green);
+    font-weight: 600;
+    background: rgba(255,255,255,0.75);
+    backdrop-filter: blur(8px);
+    display: inline-block;
+    padding: 10px 28px;
+    border-radius: 50px;
+    border: 1.5px solid rgba(106,143,90,0.3);
+    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+    animation: namePop 0.6s cubic-bezier(0.34, 1.7, 0.64, 1) 1.6s both;
+  }
+
+  @keyframes namePop {
+    from { transform: scale(0.5); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+  }
+
+  /* Falling petals from top */
+  .falling-petal {
+    position: fixed;
+    top: -30px;
+    border-radius: 50% 0 50% 0;
+    animation: petalFall linear infinite;
+    pointer-events: none;
+    z-index: 50;
+  }
+
+  @keyframes petalFall {
+    0% { top: -30px; opacity: 0; }
+    5% { opacity: 1; }
+    95% { opacity: 1; }
+    100% { top: 110vh; opacity: 0; }
+  }
+
+  /* Hearts floating */
+  .heart-float {
+    position: fixed;
+    font-size: 1.4rem;
+    animation: heartRise linear infinite;
+    pointer-events: none;
+    z-index: 50;
+  }
+
+  @keyframes heartRise {
+    0% { bottom: -40px; opacity: 0; transform: translateX(0) rotate(-10deg); }
+    20% { opacity: 1; }
+    80% { opacity: 1; }
+    100% { bottom: 110vh; opacity: 0; transform: translateX(30px) rotate(15deg); }
+  }
+
+  /* Sparkles */
+  .sparkle {
+    position: fixed;
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    animation: sparklePop ease-out forwards;
+    pointer-events: none;
+    z-index: 50;
+  }
+
+  @keyframes sparklePop {
+    0% { transform: scale(0); opacity: 1; }
+    50% { transform: scale(1.5); }
+    100% { transform: scale(0) translate(var(--dx), var(--dy)); opacity: 0; }
+  }
+
+  /* Hills */
+  .hill {
+    position: absolute;
+    border-radius: 50%;
+    bottom: 80px;
+  }
+
+  .hill-1 {
+    width: 400px; height: 180px;
+    background: linear-gradient(180deg, #8dc85f, #6aaa42);
+    left: -80px;
+    bottom: 100px;
+    opacity: 0.7;
+  }
+
+  .hill-2 {
+    width: 350px; height: 160px;
+    background: linear-gradient(180deg, #7dc050, #5a9940);
+    right: -60px;
+    bottom: 110px;
+    opacity: 0.75;
+  }
+
+</style>
+</head>
+<body>
+
+<!-- ══════════════ QUESTION SCREEN ══════════════ -->
+<div id="questionScreen">
+  <!-- Background floating petals -->
+  <div class="bg-petal" style="width:30px;height:30px;background:#c8ddb8;left:10%;animation-duration:14s;animation-delay:0s;"></div>
+  <div class="bg-petal" style="width:20px;height:20px;background:#d4b896;left:25%;animation-duration:18s;animation-delay:-5s;"></div>
+  <div class="bg-petal" style="width:25px;height:25px;background:#8fb87a;left:55%;animation-duration:12s;animation-delay:-3s;"></div>
+  <div class="bg-petal" style="width:18px;height:18px;background:#ede3d0;left:75%;animation-duration:20s;animation-delay:-9s;"></div>
+  <div class="bg-petal" style="width:22px;height:22px;background:#c8ddb8;left:88%;animation-duration:16s;animation-delay:-7s;"></div>
+
+  <div class="q-tag">🌿 Women's Day 2025</div>
+
+  <h1 class="q-title">Who is the <em>best mother</em> in the whole world?</h1>
+  <p class="q-subtitle">Choose carefully — the flowers are watching 🌸</p>
+
+  <div class="card">
+    <div class="card-label">Select your answer</div>
+    <div class="radio-group">
+
+      <label class="radio-item">
+        <input type="radio" name="mother" value="Me">
+        <div class="radio-label">
+          <div class="radio-dot"></div>
+          Me 🙋‍♀️
+        </div>
+      </label>
+
+      <label class="radio-item">
+        <input type="radio" name="mother" value="Amina Masheko Ali">
+        <div class="radio-label">
+          <div class="radio-dot"></div>
+          Amina Masheko Ali 💚
+        </div>
+      </label>
+
+      <label class="radio-item">
+        <input type="radio" name="mother" value="Mrs Mohammed">
+        <div class="radio-label">
+          <div class="radio-dot"></div>
+          Mrs Mohammed 🌷
+        </div>
+      </label>
+
+    </div>
+
+    <button class="btn-celebrate" id="celebrateBtn" onclick="celebrate()">
+      ✨ Celebrate Her! ✨
+    </button>
+  </div>
+</div>
+
+<!-- ══════════════ CELEBRATION SCREEN ══════════════ -->
+<div id="celebrationScreen">
+  <div class="sky"></div>
+  <div class="sun"></div>
+
+  <!-- Clouds -->
+  <div class="cloud cloud-1"></div>
+  <div class="cloud cloud-2"></div>
+  <div class="cloud cloud-3"></div>
+  <div class="cloud cloud-4"></div>
+
+  <!-- Hills -->
+  <div class="hill hill-1"></div>
+  <div class="hill hill-2"></div>
+
+  <!-- Ground -->
+  <div class="ground"></div>
+
+  <!-- Flowers rendered by JS -->
+  <div id="flowersContainer"></div>
+
+  <!-- Main content -->
+  <div class="celebrate-content">
+    <div class="celebrate-tag">🌸 March 8th · International Women's Day</div>
+    <div class="celebrate-main">
+      Happy<span>Women's Day</span>
+    </div>
+    <div class="celebrate-sub">to the most extraordinary woman</div>
+    <div class="celebrate-name" id="selectedName">💚 Amina Masheko Ali 💚</div>
+  </div>
+</div>
+
+<script>
+// ── Enable button on selection ──
+document.querySelectorAll('input[name="mother"]').forEach(r => {
+  r.addEventListener('change', () => {
+    document.getElementById('celebrateBtn').classList.add('active');
+  });
+});
+
+// ── Flower definitions ──
+const flowerDefs = [
+  { petals: 8, petalColor: '#ff9eb5', petalW: 18, petalH: 28, centerColor: '#ffe066', stemH: 90, stemX: 8 },
+  { petals: 6, petalColor: '#ffcce0', petalW: 20, petalH: 32, centerColor: '#f9a825', stemH: 110, stemX: 6 },
+  { petals: 5, petalColor: '#c8f0a0', petalW: 22, petalH: 30, centerColor: '#66bb6a', stemH: 75, stemX: 6 },
+  { petals: 8, petalColor: '#ffe0b2', petalW: 16, petalH: 24, centerColor: '#ff7043', stemH: 95, stemX: 5 },
+  { petals: 6, petalColor: '#e1bee7', petalW: 20, petalH: 28, centerColor: '#ab47bc', stemH: 120, stemX: 7 },
+  { petals: 10, petalColor: '#fff9c4', petalW: 14, petalH: 22, centerColor: '#fbc02d', stemH: 80, stemX: 5 },
+  { petals: 8, petalColor: '#ffb3c1', petalW: 18, petalH: 26, centerColor: '#e91e63', stemH: 100, stemX: 6 },
+  { petals: 5, petalColor: '#b3e5fc', petalW: 24, petalH: 32, centerColor: '#0288d1', stemH: 88, stemX: 7 },
+  { petals: 7, petalColor: '#f8bbd0', petalW: 19, petalH: 28, centerColor: '#f06292', stemH: 115, stemX: 6 },
+  { petals: 6, petalColor: '#dcedc8', petalW: 22, petalH: 30, centerColor: '#8bc34a', stemH: 92, stemX: 5 },
+];
+
+function buildFlower(def, x) {
+  const el = document.createElement('div');
+  el.className = 'flower';
+  el.style.left = x + 'px';
+  el.style.animationDuration = `${1 + Math.random() * 0.5}s`;
+  el.style.animationDelay = `${Math.random() * 0.8}s`;
+  const swayDur = `${2.5 + Math.random() * 2}s`;
+  const swayDelay = `${-Math.random() * 3}s`;
+  el.style.animation = `flowerGrow ${0.7 + Math.random() * 0.5}s cubic-bezier(0.34,1.56,0.64,1) ${Math.random() * 0.6}s forwards, flowerSway ${swayDur} ${swayDelay} ease-in-out infinite`;
+
+  // Head
+  const head = document.createElement('div');
+  head.className = 'flower-head';
+  const headSize = def.petalW * 2 + 20;
+  head.style.cssText = `width:${headSize}px;height:${headSize}px;`;
+
+  // Center
+  const center = document.createElement('div');
+  center.className = 'flower-center';
+  center.style.cssText = `background:${def.centerColor};width:20px;height:20px;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);z-index:2;`;
+  head.appendChild(center);
+
+  // Petals
+  for (let i = 0; i < def.petals; i++) {
+    const angle = (360 / def.petals) * i;
+    const petal = document.createElement('div');
+    petal.className = 'petal';
+    petal.style.cssText = `
+      width:${def.petalW}px;height:${def.petalH}px;
+      background:${def.petalColor};
+      top:50%;left:50%;
+      transform-origin:50% 100%;
+      transform:translate(-50%,calc(-100% + 2px)) rotate(${angle}deg);
+    `;
+    head.appendChild(petal);
+  }
+
+  // Stem
+  const stem = document.createElement('div');
+  stem.className = 'flower-stem';
+  stem.style.cssText = `height:${def.stemH}px;width:${def.stemX}px;`;
+
+  el.appendChild(head);
+  el.appendChild(stem);
+  return el;
+}
+
+function spawnFlowers() {
+  const container = document.getElementById('flowersContainer');
+  container.innerHTML = '';
+  const W = window.innerWidth;
+  const count = Math.min(22, Math.floor(W / 60));
+  const spacing = W / count;
+
+  for (let i = 0; i < count; i++) {
+    const def = flowerDefs[i % flowerDefs.length];
+    const x = spacing * i + spacing * 0.5 * Math.random();
+    container.appendChild(buildFlower(def, x));
+  }
+}
+
+// ── Falling petals ──
+function spawnPetal() {
+  const colors = ['#ff9eb5','#ffcce0','#c8f0a0','#ffe0b2','#e1bee7','#fff9c4','#b3e5fc'];
+  const p = document.createElement('div');
+  p.className = 'falling-petal';
+  const size = 8 + Math.random() * 18;
+  p.style.cssText = `
+    width:${size}px;height:${size}px;
+    background:${colors[Math.floor(Math.random()*colors.length)]};
+    left:${Math.random()*100}vw;
+    animation-duration:${4 + Math.random()*6}s;
+    animation-delay:${-Math.random()*6}s;
+    opacity:0.8;
+    transform:rotate(${Math.random()*360}deg);
+  `;
+  document.getElementById('celebrationScreen').appendChild(p);
+  setTimeout(() => p.remove(), 12000);
+}
+
+// ── Hearts ──
+function spawnHeart() {
+  const hearts = ['💚','🌸','💛','🌷','🤍','✨','🌿'];
+  const h = document.createElement('div');
+  h.className = 'heart-float';
+  h.textContent = hearts[Math.floor(Math.random()*hearts.length)];
+  h.style.cssText = `left:${5 + Math.random()*90}vw;animation-duration:${5+Math.random()*5}s;animation-delay:${-Math.random()*4}s;`;
+  document.getElementById('celebrationScreen').appendChild(h);
+  setTimeout(() => h.remove(), 11000);
+}
+
+// ── Butterflies ──
+function spawnButterfly() {
+  const colors = [['#ff9eb5','#ff6fa8'],['#c8f0a0','#8dc85f'],['#ffe0b2','#ffb74d'],['#e1bee7','#ce93d8']];
+  const c = colors[Math.floor(Math.random()*colors.length)];
+  const b = document.createElement('div');
+  b.className = 'butterfly';
+  const y = 60 + Math.random() * 35;
+  const dur = 12 + Math.random() * 10;
+  b.style.cssText = `top:${y}%;animation-duration:${dur}s;animation-delay:${-Math.random()*10}s;`;
+  b.innerHTML = `
+    <div style="display:flex;align-items:center;">
+      <div class="butterfly-wing" style="background:${c[0]};opacity:0.85;"></div>
+      <div style="width:6px;height:8px;background:#8d6e63;border-radius:2px;"></div>
+      <div class="butterfly-wing right" style="background:${c[1]};opacity:0.85;"></div>
+    </div>`;
+  document.getElementById('celebrationScreen').appendChild(b);
+  setTimeout(() => b.remove(), (dur + 2) * 1000);
+}
+
+// ── Main celebrate function ──
+function celebrate() {
+  const selected = document.querySelector('input[name="mother"]:checked');
+  if (!selected) return;
+
+  const name = selected.value;
+  document.getElementById('selectedName').textContent = `💚 ${name} 💚`;
+
+  // Fade out question screen
+  document.getElementById('questionScreen').classList.add('fade-out');
+
+  setTimeout(() => {
+    document.getElementById('questionScreen').style.display = 'none';
+    const cel = document.getElementById('celebrationScreen');
+    cel.classList.add('show');
+
+    spawnFlowers();
+
+    // Continuous petals
+    const petalInterval = setInterval(spawnPetal, 400);
+    for (let i = 0; i < 8; i++) setTimeout(spawnPetal, i * 300);
+
+    // Hearts
+    const heartInterval = setInterval(spawnHeart, 1200);
+    for (let i = 0; i < 4; i++) setTimeout(spawnHeart, i * 600);
+
+    // Butterflies
+    for (let i = 0; i < 5; i++) setTimeout(spawnButterfly, i * 1200);
+    const butterflyInterval = setInterval(spawnButterfly, 6000);
+
+    // Cleanup after 2 min
+    setTimeout(() => {
+      clearInterval(petalInterval);
+      clearInterval(heartInterval);
+      clearInterval(butterflyInterval);
+    }, 120000);
+
+  }, 750);
+}
+</script>
+</body>
+</html>
